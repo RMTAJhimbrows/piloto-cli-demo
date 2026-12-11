@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "piloto-tools": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        ".",
+        "run",
+        "python",
+        "servidor_mcp.py"
+      ]
+    }
+  }
+}

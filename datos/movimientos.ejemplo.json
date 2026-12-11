@@ -1,0 +1,34 @@
+[
+  {
+    "id": 1,
+    "tipo": "ingreso",
+    "monto": "1800.00",
+    "categoria": "salario",
+    "descripcion": "Nómina de ejemplo",
+    "fecha": "2026-01-01"
+  },
+  {
+    "id": 2,
+    "tipo": "gasto",
+    "monto": "650.00",
+    "categoria": "vivienda",
+    "descripcion": "Alquiler de ejemplo",
+    "fecha": "2026-01-02"
+  },
+  {
+    "id": 3,
+    "tipo": "gasto",
+    "monto": "120.75",
+    "categoria": "alimentacion",
+    "descripcion": "Compra semanal de ejemplo",
+    "fecha": "2026-01-05"
+  },
+  {
+    "id": 4,
+    "tipo": "gasto",
+    "monto": "9.99",
+    "categoria": "suscripciones",
+    "descripcion": "Suscripción de ejemplo",
+    "fecha": "2026-01-10"
+  }
+]

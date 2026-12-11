@@ -1,0 +1,31 @@
+[project]
+name = "piloto-cli-demo"
+version = "0.1.0"
+description = "Gestor de finanzas personales por línea de comandos: ingresos, gastos, balance y tasa de ahorro."
+readme = "README.md"
+authors = [
+    { name = "RmtaDev", email = "mticonipa.ra@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "mcp[cli]>=2.3.0",
+]
+
+[project.scripts]
+gastos-cli = "gastos_cli.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.12.21,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+# El paquete real es gastos_cli; sin esto uv_build buscaría "piloto_cli_demo".
+module-name = "gastos_cli"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

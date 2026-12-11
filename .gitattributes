@@ -1,0 +1,7 @@
+# Saltos de línea LF en el repositorio para cualquier sistema operativo.
+* text=auto eol=lf
+
+# Scripts de Windows con CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf

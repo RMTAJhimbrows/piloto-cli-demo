@@ -1,0 +1,46 @@
+# --- Secretos y variables de entorno ---
+.env
+.env.*
+!.env.example
+secrets/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# --- Entorno virtual de uv ---
+.venv/
+
+# --- Cachés de herramientas ---
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# --- Datos financieros reales (privados) ---
+# Todo lo de datos/ queda fuera (movimientos, copias, .lock, temporales)
+# salvo los ejemplos con datos ficticios.
+datos/*
+!datos/*.ejemplo.json
+# Generados a partir de los datos reales: contienen los totales.
+web/resumen.js
+web/.*.tmp
+.claude/web-manifest.json
+
+# --- Configuración y memoria local de Claude Code ---
+.claude/settings.local.json
+CLAUDE.local.md
+
+# --- Sistema operativo y editores ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~

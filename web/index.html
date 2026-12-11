@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de Control de Gastos y Ahorro | gastos-cli</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --text: #16202a;
+      --muted: #52606d;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --border: #d9e2ec;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+
+    header.site-header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem 0;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      background-color: var(--accent-soft);
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      margin: 0 0 0.25rem;
+      font-size: 1.6rem;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    main {
+      padding: 1.5rem 0 2.5rem;
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem;
+    }
+
+    .card-label {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    .card-value {
+      margin: 0.35rem 0 0;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .panel {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+
+    h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.15rem;
+    }
+
+    .steps-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    code {
+      background-color: var(--bg);
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .data-status {
+      margin: -0.75rem 0 0;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    footer.site-footer {
+      border-top: 1px solid var(--border);
+      padding: 1rem 0;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <span class="eyebrow">gastos-cli</span>
+      <h1>Control de Ingresos, Gastos y Ahorro</h1>
+      <p class="subtitle">Vista local de seguimiento financiero y estado del proyecto.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="metrics-grid" aria-label="Indicadores financieros principales" aria-live="polite">
+      <article class="card">
+        <p class="card-label">Ingresos registrados</p>
+        <p class="card-value" id="ingresos-valor">—</p>
+      </article>
+      <article class="card">
+        <p class="card-label">Gastos registrados</p>
+        <p class="card-value" id="gastos-valor">—</p>
+      </article>
+      <article class="card">
+        <p class="card-label">Balance neto</p>
+        <p class="card-value" id="balance-valor">—</p>
+      </article>
+      <article class="card">
+        <p class="card-label">Tasa de ahorro</p>
+        <p class="card-value" id="ahorro-valor">—</p>
+      </article>
+    </section>
+    <p class="data-status" id="estado-datos">
+      Sin datos todavía. Genera el resumen con <code>uv run python -m gastos_cli.cli exportar-web</code>.
+    </p>
+    <noscript>
+      <p class="data-status">Activa JavaScript para ver las cifras, o consulta <code>uv run python -m gastos_cli.cli resumen</code>.</p>
+    </noscript>
+
+    <section class="panel" aria-labelledby="flujo-titulo">
+      <h2 id="flujo-titulo">Operaciones habituales con <code>uv</code></h2>
+      <ol class="steps-list">
+        <li>Registrar un movimiento: <code>uv run python -m gastos_cli.cli registrar gasto 25.00 ocio "Cine"</code></li>
+        <li>Consultar el balance: <code>uv run python -m gastos_cli.cli resumen</code></li>
+        <li>Ejecutar pruebas unitarias: <code>uv run pytest</code></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>Proyecto piloto-cli-demo — Entorno gestionado con Python y uv.</span>
+    </div>
+  </footer>
+
+  <!-- Cifras generadas por gastos-cli (web/resumen.js); no se escriben a mano en este HTML. -->
+  <script src="resumen.js"></script>
+  <script>
+    (function () {
+      var r = window.RESUMEN_FINANCIERO;
+      if (!r) return;
+      function poner(id, texto) { document.getElementById(id).textContent = texto; }
+      poner("ingresos-valor", r.ingresos_totales);
+      poner("gastos-valor", r.gastos_totales);
+      poner("balance-valor", r.balance_neto);
+      poner("ahorro-valor", r.tasa_ahorro_pct + "%");
+      var fecha = new Date(r.generado_en);
+      poner(
+        "estado-datos",
+        r.total_movimientos + " movimientos · actualizado el " +
+          (isNaN(fecha) ? r.generado_en : fecha.toLocaleString("es"))
+      );
+    })();
+  </script>
+</body>
+</html>
